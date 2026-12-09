@@ -1,16 +1,16 @@
 {
+    "name": "note.py",
     "build": {
         "dockerfile": "Dockerfile",
         "context": ".."
     },
-    "mounts": [{
-        "source": "${localEnv:HOME}/.ssh",
-        "target": "/home/user/.ssh",
-        "type": "bind"
-    }],
-
-    "remoteUser": "user",
-
+    "remoteUser": "ubuntu",
+    "runArgs": [
+        "-v", "/tmp/.X11-unix:/tmp/.X11-unix:rw"
+    ],
+    "containerEnv": {
+        "DISPLAY": "${localEnv:DISPLAY}"
+    },
     "customizations": {
         "vscode": {
             "extensions": [
