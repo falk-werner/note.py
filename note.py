@@ -742,7 +742,7 @@ class FilterableListbox(ttk.Frame):
         self.label = ttk.Label(self.commandframe, image=icons.search)
         self.label.pack(side=tk.RIGHT, fill=tk.X)
         self.filter = tk.StringVar()
-        self.filter.trace("w", lambda *args: self.update() )
+        self.filter.trace_add("w", lambda *args: self.update() )
         self.entry = ttk.Entry(self.commandframe, textvariable=self.filter)
         self.entry.pack(fill=tk.X, expand=True, padx=5)
         ToolTip(self.entry, msg="filter notes (Ctrl+F)", delay=1.0)
